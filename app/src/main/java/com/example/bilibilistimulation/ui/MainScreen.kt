@@ -55,8 +55,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.input.pointer.PointerEventType
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -126,22 +124,19 @@ fun DynamicFeedScreen() {
                 .statusBarsPadding()
                 .navigationBarsPadding()
         ) {
-            // 标题栏与头像栏本身不能滚动，滚轮事件交给下方动态列表处理
-            Column(modifier = Modifier.wheelScrollsFeed(feedState)) {
-                FeedHeader()
-                UpStrip(
-                    ups = ups,
-                    selectedUpId = selectedUp?.id,
-                    onUpClick = { up -> selectedUpId = up.id },
-                    onUpLongClick = { up ->
-                        detailLauncher.launch(DetailActivity.newIntent(context, up))
-                    }
-                )
-                HorizontalDivider(
-                    thickness = 6.dp,
-                    color = MaterialTheme.colorScheme.surfaceVariant
-                )
-            }
+            FeedHeader()
+            UpStrip(
+                ups = ups,
+                selectedUpId = selectedUp?.id,
+                onUpClick = { up -> selectedUpId = up.id },
+                onUpLongClick = { up ->
+                    detailLauncher.launch(DetailActivity.newIntent(context, up))
+                }
+            )
+            HorizontalDivider(
+                thickness = 6.dp,
+                color = MaterialTheme.colorScheme.surfaceVariant
+            )
 
             val currentUp = selectedUp
             if (currentUp == null) {
@@ -180,28 +175,6 @@ fun DynamicFeedScreen() {
     }
 }
 
-/**
- * 让鼠标滚轮在顶部标题栏 / 头像栏上也能滚动下方的动态列表。
- */
-private fun Modifier.wheelScrollsFeed(feedState: LazyListState): Modifier =
-    pointerInput(feedState) {
-        awaitPointerEventScope {
-            while (true) {
-                val event = awaitPointerEvent()
-                if (event.type != PointerEventType.Scroll) continue
-                val change = event.changes.firstOrNull() ?: continue
-                if (change.isConsumed) continue
-                val wheel = change.scrollDelta.y
-                if (wheel != 0f) {
-                    feedState.dispatchRawDelta(wheel * WHEEL_PIXELS_PER_UNIT)
-                    change.consume()
-                }
-            }
-        }
-    }
-
-/** 滚轮每格对应的滚动像素，尽量接近 LazyColumn 原生滚轮的手感 */
-private const val WHEEL_PIXELS_PER_UNIT = 48f
 
 /**
  * 动态列表右侧的滚动条。
@@ -245,6 +218,9 @@ private fun FeedScrollbar(
     }
 }
 
+/**
+ * 顶部栏
+ */
 @Composable
 private fun FeedHeader() {
     Row(
@@ -463,6 +439,9 @@ private fun ActionRow(
     }
 }
 
+/**
+ * 所有关注up全部取关后的显示界面
+ */
 @Composable
 private fun EmptyFeed(modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
