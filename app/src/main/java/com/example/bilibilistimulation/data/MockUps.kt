@@ -161,14 +161,6 @@ object MockUps {
         fans = 6_580_000L,
         uid = 51203774L,
         moments = listOf(
-            videoMoment(
-                id = "xiyue_m1",
-                text = "什么你的我的吖，​连你也是我的呀.",
-                date = "2026-10-12",
-                likes = 462000, comments = 6800, shares = 4100,
-                dir = "熙悦",
-                file = "动态1_2026-11-27_144357_860.mp4"
-            ),
             photoMoment(
                 id = "xiyue_m2",
                 text = "这么会准备惊喜宠女朋友的男朋友到底是谁家的啊！！（我家的 ୧⍢⃝୨）哈哈哈哈哈哈哈~~~ʱªʱªʱª (ᕑᗢᓫ∗)˒.",

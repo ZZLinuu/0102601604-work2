@@ -21,7 +21,6 @@ data class Up(
 
 /**
  * 一条动态：文字 + 若干张图片，或者一个视频（二选一）。
- * 对应考核里 ViewPager2 item 的 TextView + ImageView。
  */
 @Immutable
 data class Moment(

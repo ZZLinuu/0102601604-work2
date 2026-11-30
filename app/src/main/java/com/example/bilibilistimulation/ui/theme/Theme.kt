@@ -33,10 +33,6 @@ private val DarkColors = darkColorScheme(
     outline = BiliDividerDark
 )
 
-/**
- * 固定使用 B 站配色，不启用 Material You 动态取色，
- * 避免在 Android 12+ 上粉色调被系统壁纸色覆盖。
- */
 @Composable
 fun BilibiliStimulationTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

@@ -76,17 +76,7 @@ import com.example.bilibilistimulation.ui.components.VideoMoment
 import com.example.bilibilistimulation.ui.theme.BiliPink
 
 /**
- * MainActivity 的 Compose 页面。
- *
- * 考核条目的对应关系：
- * - 上方横向 RecyclerView 展示关注 UP 主 → LazyRow
- * - 下方 ViewPager2 → 竖向 LazyColumn（一次展示当前 UP 的全部动态，右侧带滚动条）
- * - ViewPager2 item 的 TextView + ImageView → MomentCard 里的 Text + Image(ContentScale.Fit)
- * - 点击头像/名字切换该 UP 的动态 → selectedUpId 状态切换，列表滚动回顶部
- * - 长按头像/名字跳转 → combinedClickable(onLongClick) + Intent
- * - 取关后局部刷新列表 → SnapshotStateList 的 removeAt 只更新受影响的项，
- *   等价于 RecyclerView.Adapter 的 notifyItemRemoved（性能优于 notifyDataSetChanged）
- * - 点赞 → 只切换图标颜色表示已点赞，不改动点赞数，也不弹 Toast
+ * MainActivity  主界面
  */
 @Composable
 fun DynamicFeedScreen() {
@@ -192,7 +182,6 @@ fun DynamicFeedScreen() {
 
 /**
  * 让鼠标滚轮在顶部标题栏 / 头像栏上也能滚动下方的动态列表。
- * 滚轮落在动态列表本身时由 LazyColumn 原生处理，事件已被消费，这里不会重复滚动。
  */
 private fun Modifier.wheelScrollsFeed(feedState: LazyListState): Modifier =
     pointerInput(feedState) {
@@ -340,6 +329,10 @@ private fun UpStrip(
     }
 }
 
+
+/**
+ * 动态卡片
+ */
 @Composable
 private fun MomentCard(
     up: Up,
@@ -413,6 +406,10 @@ private fun MomentCard(
     }
 }
 
+
+/**
+ * 动态栏 Icon图标位置
+ */
 @Composable
 private fun ActionRow(
     moment: Moment,

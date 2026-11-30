@@ -12,7 +12,7 @@ import com.example.bilibilistimulation.ui.DetailScreen
 import com.example.bilibilistimulation.ui.theme.BilibiliStimulationTheme
 
 /**
- * 考核条目 3：长按 UP 主后进入的个人信息页。
+ * - 详情页
  *
  * - 显示名字、头像、粉丝数、UID（通过 Intent extra 传递）
  * - 取关按钮：Toast 提示取关成功 → setResult 把 UP 主 id 回传给 MainActivity → finish()
