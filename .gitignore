@@ -9,6 +9,7 @@ build/
 local.properties
 .DS_Store
 *.hprof
+*.log
 *.apk
 *.aab
 *.jks
